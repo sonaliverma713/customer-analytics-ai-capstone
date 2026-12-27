@@ -317,3 +317,12 @@ Outputs: `priority_queue.csv`, `queue_evaluation.json`.
 - The mock language model is a stand-in and does not represent production LLM performance.
 - Hash embeddings are a lightweight stand-in for semantic embedding models and may not capture nuanced meaning.
 
+
+---
+
+## GitHub Repository
+
+**Project Source Code and Documentation:**
+
+[ AIRTEL CARE AND RETENTION DESK – GitHub Repository ](https://github.com/sonaliverma713/customer-analytics-ai-capstone)
+
