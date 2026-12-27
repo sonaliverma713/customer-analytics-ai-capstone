@@ -243,3 +243,77 @@ The out-of-fold ROC-AUC was approximately 0.873.
 | Low | 1,770 | 4.63% |
 
 The High-risk group has a substantially higher observed churn rate than the Low-risk group. This segmentation can help the care team prioritize retention outreach and allocate resources effectively.
+
+
+# Part E – Airtel Care and Retention Desk
+
+This part builds and evaluates a grounded customer-care assistant and a churn-aware ticket prioritization system.
+
+## E-1. Validated Ticket Extraction
+
+Implemented structured ticket extraction using a shared JSON contract, strict parsing, validation and retry feedback.
+
+- 300 tickets evaluated.
+- 293 accepted and 7 rejected with two attempts.
+- Mean attempts: 1.2333.
+- Prompt cleaning reduced characters from 30,747 to 28,469 (7.41%).
+- Issue-type agreement: 100%.
+
+Outputs: `part_e/outputs/extraction_tradeoff.csv`, `extraction_results.csv`, `prompt_cleaning.json`, `extraction_quality.json`.
+
+## E-2. Grounded Retrieval
+
+Implemented article-based and window-based retrieval using hash embeddings and similarity thresholds.
+
+- Evaluated 24 retrieval configurations over 40 questions.
+- Selected article retrieval with k=3 and threshold=0.30.
+- Article hit-at-1: 0.70.
+- Window hit-at-1: 0.7333.
+- The six-rule prompt reduced hallucinations and injection compliance to zero in the evaluated tests.
+
+Outputs: `rag_grid.csv`, `rag_choice.json`, `prompt_ablation.csv`.
+
+## E-3. Guard Rails
+
+Implemented input validation for empty messages, long inputs, blocked instruction-injection phrases and repeated characters.
+
+- Guard tests passed: 14/14.
+- Implemented a rate limiter allowing up to 10 calls in a 60-second window.
+
+Outputs: `guard_results.csv`, `rate_limit_results.csv`.
+
+## E-4. Care Console
+
+Built an offline Streamlit care console integrating input guards, grounded retrieval, response status messages and session-based question history.
+
+- Automated application tests passed: 5/5.
+- No external API key or hosted model is required.
+
+Application: `part_e/app.py`.
+
+## E-5. Churn-Aware Priority Queue
+
+Combined validated ticket extraction with subscriber churn predictions to generate urgency-only and risk-aware priority queues.
+
+Key results:
+
+| Metric | Result |
+|---|---:|
+| Base churn rate | 13.86% |
+| Urgency-only distinct subscribers | 25 |
+| Urgency-only churn rate | 12.00% |
+| Risk-aware distinct subscribers | 23 |
+| Risk-aware churn rate | 60.87% |
+| Risk-aware lift | 4.39x |
+| Low-risk tickets in urgency-only queue | 16 |
+
+The measured low-risk ticket count is 16, while the supplied acceptance target was 17. The actual result is retained without manually changing the data.
+
+Outputs: `priority_queue.csv`, `queue_evaluation.json`.
+
+## Limitations and Risks
+
+- The project uses synthetic data, so results may differ from real customer behaviour.
+- The mock language model is a stand-in and does not represent production LLM performance.
+- Hash embeddings are a lightweight stand-in for semantic embedding models and may not capture nuanced meaning.
+
